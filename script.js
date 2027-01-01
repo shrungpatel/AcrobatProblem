@@ -12,6 +12,7 @@ function bfs(startState, endState) {
             if (current[i].length > 0) {
                 for (let j = 0; j < 3; j++) {
                     if (i !== j) {
+                        // 0 is if there is nothing in that position right now (which is valid)
                         if (current[j].length === 0 || sizes[current[i][0]] < sizes[current[j][0]]) {
                             let newState = current.map(stack => [...stack]);
                             let item = newState[i].shift();
@@ -30,9 +31,6 @@ function bfs(startState, endState) {
     return null;
 }
 
-
-
-// Handle the form submission
 document.getElementById("stateForm").addEventListener("submit", function(event) {
     event.preventDefault();
     const input = document.getElementById("startState").value;
@@ -59,6 +57,6 @@ document.getElementById("stateForm").addEventListener("submit", function(event) 
         output.appendChild(result);
     }
     else {
-        output.textContent = "No solution found.";
+        output.textContent = "No solution found."; // should not happen
     }
 });
